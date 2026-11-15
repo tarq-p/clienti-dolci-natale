@@ -197,7 +197,7 @@ a.lnk:hover{color:var(--wine)}
   <hr class="sep">
   <div class="row" style="margin-bottom:12px">
     <label style="flex:1 1 220px">Come si chiama la tua azienda?<input id="azienda" placeholder="es. Pasticceria Rossi"></label>
-    <label style="flex:1 1 220px">Dove si trova?<input id="territorio" placeholder="es. Bari" autocomplete="off"></label>
+    <label style="flex:1 1 220px">Dove si trova? (obbligatorio)<input id="territorio" placeholder="es. Bari" autocomplete="off"><span id="terrhint" class="small" style="font-weight:400;margin-top:4px;display:block">Serve per calcolare la distanza dai negozi e scrivere il messaggio giusto.</span></label>
     <label style="flex:1 1 220px">Ordini per Natale entro (facoltativo)<input id="scadenza" placeholder="es. il 5 dicembre"></label>
   </div>
   <div style="font-weight:600;margin:4px 0 8px">I tuoi prodotti natalizi</div>
@@ -607,7 +607,11 @@ function card(l){
     </div>
   </article>`;
 }
+function aggiornaTerr(){ const el=$('terrhint'); if(!el) return; const t=(cfg.territorio||'').trim(), s=t?sede():null;
+  el.textContent = !t ? 'Serve per calcolare la distanza dai negozi e scrivere il messaggio giusto.' : s ? '✓ '+s[0]+(s[1]?' ('+s[1]+')':'') : 'Non trovo questo comune: scrivi solo il nome (es. Bari).';
+  el.style.color = t&&!s ? 'var(--warn)' : ''; }
 function render(){
+  aggiornaTerr();
   if(sede()!==undefined){ for(const l of Object.values(leads)) l.kmSede=kmSede(l);
     const ok=!!sede(); $('fsede').disabled=!ok; $('fordine').querySelector('option[value=sede]').disabled=!ok; if(!ok){ $('fsede').value=''; if($('fordine').value==='sede') $('fordine').value='prob'; } }
   { const h=$('nohint'), manca=!miei().length; h.style.display=manca?'block':'none';
@@ -639,7 +643,12 @@ const PRIO_TIPO=['ristorante','hotel','enoteca','bottega','regali','cioccolato',
 // ---- il pulsante "Trova i negozi"
 $('go').onclick = async ()=>{
   const stop=(msg,campo)=>{ $('status').textContent=msg; $('status').style.cssText='color:var(--warn);font-weight:600;margin-top:10px'; $('status').scrollIntoView({block:'center',behavior:'smooth'}); emptyMsg=msg; leads={}; if(campo){ $('comune').style.outline='2px solid var(--wine)'; $('comune').focus(); } render(); };
-  $('comune').style.outline='';
+  $('comune').style.outline=''; $('territorio').style.outline='';
+  if(!sede()){      // senza la sede non si puo' dire se un negozio e' vicino o lontano, quindi nemmeno scegliere il messaggio
+    const t=$('territorio').value.trim();
+    stop(t?'Non trovo «'+t.slice(0,40)+'» tra i comuni italiani. Scrivi il comune dove si trova la tua azienda (punto 1): serve per calcolare la distanza e scrivere il messaggio giusto a ogni negozio.'
+          :'Prima scrivi dove si trova la tua azienda (punto 1): serve per calcolare la distanza dai negozi e scegliere il messaggio giusto, per i vicini o per i lontani.');
+    $('territorio').style.outline='2px solid var(--wine)'; $('territorio').scrollIntoView({block:'center',behavior:'smooth'}); $('territorio').focus(); return; }
   const sel=[...document.querySelectorAll('#types input:checked')].map(i=>i.value);
   if(!META||!COMUNI.length) return stop('Non trovo i dati: serve la cartella dati accanto a index.html.');
   const scritto=$('comune').value.trim();
