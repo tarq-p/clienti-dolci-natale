@@ -590,6 +590,8 @@ function card(l){
       <div class="meta">${esc(TYPES[l.type].label)} · ${l.type==='ecommerce'?'vende online in tutta Italia':(l.kmSede!=null?'<b>a '+l.kmSede+' km da te</b>'+(l.kmSede>FAR_KM?' · spedisci':''):l.km+' km dal comune cercato')}${l.addr?' · '+esc(l.addr):''}</div>
       ${prop?`<div class="proponi">${esc(prop)}</div>`:'<div class="proponi small">Aggiungi i tuoi prodotti al punto 1 per vedere cosa proporre.</div>'}
       ${ps.sito&&(ps.sito.dolci>0||ps.sito.natale>=3||ps.sito.regali>=3)?`<div class="small" style="margin-top:6px">Dal suo sito: ${esc([ps.sito.dolci>0?'parla di panettoni e dolci di Natale':'', ps.sito.natale>=3?'parla di Natale':'', ps.sito.regali>=3?'regali e cesti':'', ps.sito.artigianale>=2?'prodotti artigianali':'', ps.sito.shop>0?'vende online':'', ps.sito.proprio>=2&&ps.sito.dolci>=3?'forse produce dolci in proprio':''].filter(Boolean).join(' · '))}</div>`:''}
+      <details style="margin-top:8px"><summary class="small" style="font-weight:600">Vedi il messaggio pronto · ${l.type==='ecommerce'||l.type==='distributore'?'per negozi online e distributori':(l.kmSede!=null&&l.kmSede>FAR_KM?'spedizione, a '+l.kmSede+' km':'visita, a '+(l.kmSede==null?'?':l.kmSede)+' km')}</summary>
+        <div class="small" style="margin-top:6px;white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:8px 12px">${esc(msgFor(l))}</div></details>
       <div class="contacts">${contatti||'<span class="small">Nessun contatto in elenco: usa la mappa.</span>'}</div>
       <details style="margin-top:8px"><summary class="small" style="font-weight:600">Perché questo punteggio</summary>
         <div class="small" style="margin-top:6px;font-weight:600">Idoneità ${ps.lead}</div>
