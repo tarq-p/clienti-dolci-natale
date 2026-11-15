@@ -286,7 +286,11 @@ const PRODOTTI = {
 };
 const T2K = {e:'enoteca', b:'winebar', r:'ristorante', h:'hotel', c:'catering', g:'regali', d:'distributore', o:'bottega', w:'ecommerce', a:'alimentari', f:'caffetteria', k:'cioccolato'};
 const $ = id => document.getElementById(id);
-const IN_LOCALE = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);   // online la lettura dei siti non c'e': gira solo con il motore acceso sul computer
+const IN_LOCALE = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+// Lettura dei siti online: serve la funzione «lettore-dolci» (cartella lettore-online). Scrivi qui il suo indirizzo, senza barra finale.
+const API_ONLINE = 'https://lettore-dolci.lettore-online.workers.dev';
+const API_BASE = IN_LOCALE ? '' : API_ONLINE;
+const SERVIZIO = IN_LOCALE || !!API_BASE;   // true se la lettura dei siti e' disponibile
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function urlSicuro(u){ u=String(u==null?'':u).trim(); if(!u||u.length>300) return '';
   if(/^[a-z][a-z0-9+.\-]*:/i.test(u)) return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:'';
@@ -368,8 +372,8 @@ $('anago').onclick=async()=>{
   if(!u){ st.textContent='Scrivi prima l\'indirizzo del tuo sito.'; return; }
   b.disabled=true; st.textContent='Sto leggendo il tuo sito. Ci vogliono circa 20 secondi.'; anaAvvia(25);
   try{
-    if(!IN_LOCALE) throw new Error('NOSERVER');
-    let r; try{ r=await fetch('/api/produttore?url='+encodeURIComponent(u)); }catch(e){ throw new Error('NOSERVER'); }
+    if(!SERVIZIO) throw new Error('NOSERVER');
+    let r; try{ r=await fetch(API_BASE+'/api/produttore?url='+encodeURIComponent(u)); }catch(e){ throw new Error('NOSERVER'); }
     let j; try{ j=await r.json(); }catch(e){ throw new Error('NOSERVER'); }
     if(!r.ok) throw new Error(j.errore||('errore '+r.status));
     $('azienda').value=cfg.azienda=j.azienda||'';
@@ -541,8 +545,8 @@ let autoGiro = 0, serverSiti = true;
 async function leggiSito(l){
   const h=hostDi(l.web); if(!h) return null;
   if(locInfo[h]) return locInfo[h];
-  if(!IN_LOCALE){ serverSiti=false; return null; }      // online non c'e' il lettore: niente richiesta inutile
-  let j; try{ const r=await fetch('/api/sito?url='+encodeURIComponent(l.web)); if(!r.ok) throw 0; j=await r.json(); }catch(e){ serverSiti=false; return null; }
+  if(!SERVIZIO){ serverSiti=false; return null; }      // senza lettore online: niente richiesta inutile
+  let j; try{ const r=await fetch(API_BASE+'/api/sito?url='+encodeURIComponent(l.web)); if(!r.ok) throw 0; j=await r.json(); }catch(e){ serverSiti=false; return null; }
   j.t=Date.now(); locInfo[h]=j; save('md_siti',locInfo); return j;
 }
 function progres(f,t){ const b=$('autoprog'); b.style.display=t?'block':'none'; b.firstElementChild.style.width=(t?Math.min(100,f/t*100):0)+'%'; }
