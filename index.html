@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clienti per i dolci di Natale</title>
+<meta name="description" content="Trova gastronomie, enoteche, negozi di regali e hotel che comprano i tuoi dolci di Natale: cosa proporre a ciascuno e il messaggio già pronto.">
+<meta name="theme-color" content="#a3201f">
+<style>
+:root{
+  --bg:#f8f4ec; --card:#ffffff; --ink:#241c18; --mut:#7a6e66; --line:#eadfd8; --soft:#fbf7f3;
+  --wine:#a3201f; --wine2:#7d1618; --wine-soft:#fbe9e4; --gold:#b98a3e; --ok:#2d7a4f; --warn:#b4412b;
+  --shadow:0 1px 2px rgba(60,25,20,.06),0 8px 24px rgba(60,25,20,.06);
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#171214; --card:#221a1d; --ink:#f4ecee; --mut:#a99a9e; --line:#3a2d31; --soft:#1d1618;
+    --wine:#ef7b6a; --wine2:#d9604f; --wine-soft:#40201c; --gold:#d3a85c; --ok:#58b886; --warn:#e5775f;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px 60px}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#7d1618 0%,#a3201f 55%,#c0392b 100%);color:#fff;padding:44px 18px 64px;margin-bottom:-34px}
+.hero .in{max-width:1040px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:0 0 10px}
+.hero h1{margin:0 0 12px;font-family:var(--serif);font-size:clamp(28px,5vw,42px);line-height:1.12;font-weight:700;letter-spacing:-.02em;max-width:18ch}
+.hero p{margin:0;font-size:17px;max-width:60ch;opacity:.93}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.steps span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.steps b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#a3201f;margin-right:7px;font-size:12px}
+
+/* schede */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px;position:relative}
+.card h2{margin:0 0 4px;font-family:var(--serif);font-size:21px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--wine);color:#fff;font-size:14px;font-weight:700;flex:none}
+.lead-in{margin:0 0 16px;color:var(--mut)}
+.small{font-size:13px;color:var(--mut)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:5px;color:var(--ink)}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px var(--wine-soft)}
+textarea{width:100%;min-height:110px;resize:vertical}
+button{background:var(--wine);color:#fff;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;font-weight:700;transition:background .15s,transform .05s}
+button:hover{background:var(--wine2)} button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:wait}
+button.ghost{background:transparent;color:var(--wine);border:1px solid var(--line);font-weight:600;padding:8px 14px}
+button.ghost:hover{background:var(--wine-soft)}
+button.big{padding:12px 26px;font-size:16px}
+code{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px;word-break:break-all}
+a{color:var(--wine)}
+details>summary{cursor:pointer;font-weight:600}
+.sep{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tplgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.tplgrid{grid-template-columns:1fr}}
+.badge{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:var(--wine);color:#fff;font-size:12px;font-weight:700;vertical-align:1px}
+.badge:empty{display:none}
+.tplgrid textarea{min-height:170px;font-weight:400}
+.tplgrid label.use textarea{border-color:var(--wine);box-shadow:0 0 0 3px var(--wine-soft)}
+
+/* ricerca */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;flex-direction:row;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-weight:500;font-size:13px;cursor:pointer;background:var(--soft);transition:all .15s;user-select:none}
+.chip:has(input:checked){background:var(--wine-soft);border-color:var(--wine);color:var(--wine);font-weight:600}
+.chip input{margin:0;accent-color:var(--wine)}
+.chip.static{cursor:default}
+#status{margin-top:12px;min-height:22px;color:var(--mut);font-size:14px}
+#datawarn{color:var(--warn);margin-top:10px;font-size:14px}
+.field-comune{position:relative;flex:1 1 260px}
+.field-comune input{width:100%;font-size:16px;padding:12px 14px}
+#sugg{display:none;position:absolute;top:100%;left:0;z-index:10;min-width:100%;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+#sugg div{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--line)}
+#sugg div:last-child{border-bottom:0} #sugg div:hover{background:var(--wine-soft)}
+
+/* analisi */
+.ana{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.ana h3{margin:0 0 6px;font-size:17px;font-family:var(--serif)}
+.ana ul{margin:6px 0 10px 18px;padding:0}
+.ana li{margin:3px 0}
+.msgbox{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.msgbox b{font-size:13px}
+.msgbox .t{font-size:14px;white-space:pre-wrap;margin:6px 0 8px}
+.winerow{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.winemore{flex:1 1 100%;margin-top:2px}
+.winemore summary{cursor:pointer;color:var(--mut)}
+.abbchips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.abbchip{padding:4px 10px;font-size:12px;font-weight:600;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.abbchip.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.winerow input{flex:1 1 200px}
+
+/* risultati */
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end;padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:12px;margin:10px 0 14px}
+#count{color:var(--mut);font-size:14px}
+#nohint{background:var(--wine-soft);color:var(--wine);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px;display:none}
+#empty{padding:42px 16px;text-align:center;color:var(--mut);font-size:16px;border:1.5px dashed var(--line);border-radius:14px}
+.lead{display:grid;grid-template-columns:48px 1fr;gap:6px 16px;padding:16px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--card);transition:box-shadow .15s}
+.lead:hover{box-shadow:var(--shadow)}
+.score{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:var(--mut)}
+.score.hi{background:var(--wine)} .score.mid{background:var(--gold)}
+.score.val{background:#8a7f6a} .score.low{background:var(--mut);opacity:.75}
+.prio{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:var(--mut);vertical-align:2px;margin-left:6px}
+.prio.top20{background:#2d7a4f}
+.prio.prod{background:#7a6e66}
+.prio.dub{background:#b98a3e}
+button.mini{padding:6px 10px;font-size:12px}
+.prio.hi{background:var(--wine)} .prio.mid{background:var(--gold)} .prio.val{background:#8a7f6a}
+.lsbox{margin-top:10px;font-size:14px}
+.lsbox summary{font-weight:600;color:var(--wine);cursor:pointer}
+.lsrow{display:grid;grid-template-columns:minmax(120px,230px) 1fr 86px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
+.lsbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.lsbar i{display:block;height:100%;background:var(--wine);border-radius:99px}
+.lsbox ul{margin:4px 0 8px 18px;padding:0} .lsbox li{margin:2px 0}
+.lsgrid{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.lsgrid div{flex:1 1 150px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft)}
+.lsgrid b{display:block;font-size:18px}
+.lshead{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);margin-bottom:12px}
+.lead .side select{padding:8px 10px;font-size:13px}
+.lead .name{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.25}
+.lead .meta{color:var(--mut);font-size:13px;margin-top:2px}
+.proponi{margin-top:10px;padding:9px 12px;background:var(--wine-soft);border-radius:10px;font-size:14px}
+.proponi b{color:var(--wine)}
+.contacts{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.contacts span,.contacts a{white-space:nowrap}
+.lead .side{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.act{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.act a{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px}
+.act a.main{padding:10px 20px;font-size:15px}
+.ic{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor;stroke:none}
+.contacts .ic{width:15px;height:15px;vertical-align:-2px;margin-right:5px;color:var(--wine)}
+.sub{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;width:100%;margin-top:2px}
+.lnk{background:none;border:0;padding:6px 0;color:var(--mut);font-size:13px;font-weight:500;text-decoration:underline;cursor:pointer;border-radius:0}
+.lnk:hover{background:none;color:var(--wine)}
+a.lnk{display:inline-block;text-decoration:underline;color:var(--mut);font-size:13px;font-weight:500;padding:6px 0}
+a.lnk:hover{color:var(--wine)}
+.sub select{padding:5px 8px;font-size:12px;margin-left:auto;max-width:170px}
+/* barra dei risultati */
+#barra{position:sticky;top:0;z-index:6;background:var(--card);margin:0 -4px 10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+#barra .l{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap}
+#count{font-weight:600;color:var(--ink)}
+#legenda{opacity:.85}
+#filtri{margin:0 0 12px}
+/* avanzamento lettura siti e cerchio in attesa */
+.prog{height:4px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px;display:none}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wine),var(--gold));transition:width .4s}
+.score.wait{background:transparent;border:3px solid var(--line);border-top-color:var(--wine);animation:gira .9s linear infinite;font-size:0}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.score.wait{animation:none}.prog i{transition:none}}
+/* logo */
+.logo{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.01em}
+.logo svg{width:30px;height:30px}
+/* schermo largo */
+#s1{max-width:760px;margin-left:auto;margin-right:auto}
+@media (min-width:900px){
+  #rows{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  #rows .lead{margin-bottom:0}
+}
+.act a.main{background:var(--wine);border-color:var(--wine);color:#fff}
+.act a:hover{background:var(--wine-soft);color:var(--wine)} .act a.main:hover{background:var(--wine2);color:#fff}
+@media (max-width:560px){
+  .card{padding:16px;border-radius:14px}
+  .lead{grid-template-columns:40px 1fr;padding:14px}
+  .score{width:38px;height:38px;font-size:14px}
+  button.big{width:100%}
+  .hero{padding:28px 16px 56px}
+  button,input,select,.chip,.act a,.lnk,a.lnk,.abbchip{min-height:44px}
+  .act a{flex:1 1 auto;justify-content:center}
+  .sub select{margin-left:0;max-width:none;flex:1 1 100%}
+  .lnk,a.lnk{display:inline-flex;align-items:center;padding:0 4px}
+  #barra{top:0}
+}
+.ghostbtn{display:inline-block;flex-direction:row;font-weight:600;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--card);color:var(--ink)}
+</style>
+<body>
+
+<header class="hero"><div class="in">
+  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l5.5 13.5L52 21l-11 9.5L44.500 45 32 37.500 19.500 45 23 30.500 12 21l14.500-1.500z" fill="#d3a85c"/><path d="M14 54h36" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><span>Clienti per i dolci di Natale</span></div>
+  <h1>Trova i negozi che comprano i tuoi dolci di Natale</h1>
+  <p>Scegli dove vuoi vendere, anche lontano da te: ti mostro gastronomie, enoteche, negozi di regali e hotel di quel comune, cosa proporre a ciascuno e il messaggio già pronto.</p>
+</div></header>
+
+<div class="wrap">
+
+<section class="card" id="s1">
+  <h2><span class="num">1</span><span>I tuoi dolci</span></h2>
+  <p class="lead-in">Dimmi chi sei e cosa produci: serve per scrivere il messaggio giusto a ogni negozio. Scrivi il sito della tua azienda e i prodotti li trovo io. Oppure aggiungili a mano.</p>
+  <div class="row">
+    <label style="flex:1 1 280px">Il sito della tua azienda<input id="siteurl" placeholder="https://www.miaazienda.it"></label>
+    <button id="anago" class="big">Leggi il mio sito</button>
+  </div>
+  <div class="small" id="anastatus" style="margin:8px 0 4px"></div><div class="prog" id="anaprog"><i></i></div>
+  <hr class="sep">
+  <div class="row" style="margin-bottom:12px">
+    <label style="flex:1 1 220px">Come si chiama la tua azienda?<input id="azienda" placeholder="es. Pasticceria Rossi"></label>
+    <label style="flex:1 1 220px">Dove si trova?<input id="territorio" placeholder="es. Bari" autocomplete="off"></label>
+    <label style="flex:1 1 220px">Ordini per Natale entro (facoltativo)<input id="scadenza" placeholder="es. il 5 dicembre"></label>
+  </div>
+  <div style="font-weight:600;margin:4px 0 8px">I tuoi prodotti natalizi</div>
+  <div id="prodotti"></div>
+  <div class="row" style="margin:2px 0 6px;align-items:center">
+    <button class="ghost" id="addprod">+ Aggiungi un prodotto</button>
+  </div>
+  <div class="small" style="margin-top:6px"><a href="#" id="azzera">Ricomincia da zero</a> (svuota azienda, paese, data, prodotti, sito e risultati) · Non hai ancora niente da inserire? <a href="#" id="esempio">Prova con un produttore di esempio</a></div>
+</section>
+
+<section class="card" id="s2">
+  <h2><span class="num">2</span><span>Dove cercare</span></h2>
+  <p class="lead-in">Scegli un comune qualsiasi d'Italia, vicino o lontano da te. Più è lontano, più i messaggi propongono di spedire un assaggio.</p>
+  <div class="row">
+    <div class="field-comune"><label>Dove vuoi cercare<input id="comune" placeholder="es. Milano, Bologna, Foggia" autocomplete="off"></label><div id="sugg"></div></div>
+    <label>Entro quanti km<input id="radius" type="number" value="10" min="1" max="30" style="width:110px"></label>
+    <button id="go" class="big">Trova i negozi</button>
+  </div>
+  <div class="chips" id="types" style="margin-top:16px"></div>
+  <div id="status"></div>
+  <div id="autositi" class="small" style="margin-top:4px"></div><div class="prog" id="autoprog"><i></i></div>
+  <div id="datawarn"></div>
+
+  <div id="risultati" style="margin-top:22px">
+  <div id="legenda" class="small" style="margin:0 0 8px">Ogni negozio ha due numeri: l'<b>idoneità</b> (quanto è adatto ai tuoi dolci) e la <b>raggiungibilità</b> (quanto è facile contattarlo). Sono regole semplici, <b>non tarate su clienti veri</b>:.</div>
+  <div class="bar" id="barra">
+    <div class="l"><div id="count"></div></div>
+    <button class="ghost" id="bfiltra" aria-expanded="false" aria-controls="filtri" style="display:inline-flex;gap:6px;align-items:center"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtra</button>
+  </div>
+  <div id="nascosti" class="small" style="display:none;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><span id="nasctxt"></span><label style="flex-direction:row;font-weight:600;font-size:13px;gap:6px;align-items:center"><input type="checkbox" id="fnasc"> mostrali</label></div>
+  <div id="filtri" hidden>
+    <div class="filters">
+      <label>Cerca nel nome<input id="q" placeholder="nome o via"></label>
+      <label>Tipo di negozio<select id="ftype"></select></label>
+      <label>Distanza dalla mia sede<select id="fsede"><option value="">Qualsiasi</option><option value="50">Entro 50 km</option><option value="100">Entro 100 km</option><option value="200">Entro 200 km</option><option value="400">Entro 400 km</option></select></label>
+      <label>Come contattarli<select id="fcontact"><option value="">Tutti (WhatsApp, email o telefono)</option><option value="0">Solo con WhatsApp</option><option value="1">Con WhatsApp o email</option></select></label>
+      <label>Ordina per<select id="fordine"><option value="prob">Punteggio (dal più alto)</option><option value="sede">Vicinanza alla mia sede</option><option value="canale">Prima WhatsApp, poi email, poi telefono</option></select></label>
+    </div>
+  </div>
+  <div id="nohint"></div>
+  <div id="empty"></div>
+  <div id="rows"></div>
+  <div id="altri" style="text-align:center;margin:14px 0 4px"></div>
+  </div>
+</section>
+
+<section class="card" id="s3">
+  <h2><span class="num">3</span><span>I messaggi</span></h2>
+  <p class="lead-in">Ogni negozio ha già il suo messaggio. Qui puoi cambiare il testo.</p>
+  <details><summary class="small" style="font-weight:600">Modifica i messaggi</summary>
+  <div class="tplgrid" style="margin-top:12px">
+    <label>Se il negozio è vicino (fino a 60 km dalla tua sede)
+      <textarea id="tpl"></textarea></label>
+    <label>Se il negozio è lontano (oltre 60 km)
+      <textarea id="tplFar"></textarea></label>
+  </div>
+  <div class="small" style="margin:6px 0 14px">Cambiali come vuoi. <code>{nome}</code> il negozio · <code>{chi}</code> tu · <code>{abbinamento}</code> cosa proporre a quel negozio · <code>{prodotti}</code> l'elenco dei tuoi prodotti · <code>{scadenza}</code> la frase sulla data degli ordini, solo se l'hai scritta. Ai negozi online e ai distributori scrivo un messaggio diverso.</div>
+  </details>
+</section>
+
+</div>
+
+<script src="dati/index.js"></script>
+<script src="dati/comuni.js"></script>
+<script src="dati/ecommerce.js"></script>
+<script>
+const TYPES = {
+  bottega:   {label:'Gastronomie e botteghe del gusto', base:62},
+  enoteca:   {label:'Enoteche', base:60},
+  regali:    {label:'Negozi di regali', base:58},
+  ecommerce: {label:'E-commerce di vino e gastronomia (tutta Italia)', base:55},
+  hotel:     {label:'Hotel e agriturismi', base:45},
+  catering:  {label:'Catering ed eventi', base:45},
+  distributore:{label:'Distributori e grossisti', base:45},
+  alimentari:{label:'Alimentari e minimarket', base:55},
+  cioccolato:{label:'Cioccolato e confetteria', base:52},
+  caffetteria:{label:'Caffetterie', base:50},
+  winebar:   {label:'Bar e wine bar', base:42},
+  ristorante:{label:'Ristoranti', base:35}
+};
+const PRODOTTI = {
+  panettone:{label:'Panettone', frase:'il panettone'}, pandoro:{label:'Pandoro', frase:'il pandoro'},
+  torrone:{label:'Torrone', frase:'il torrone'}, regionali:{label:'Dolci tipici regionali', frase:'i dolci tipici'},
+  biscotti:{label:'Biscotti e dolcetti', frase:'i biscotti'}, cioccolato:{label:'Cioccolato', frase:'il cioccolato'},
+  confezione:{label:'Confezione regalo', frase:'le confezioni regalo'}
+};
+const T2K = {e:'enoteca', b:'winebar', r:'ristorante', h:'hotel', c:'catering', g:'regali', d:'distributore', o:'bottega', w:'ecommerce', a:'alimentari', f:'caffetteria', k:'cioccolato'};
+const $ = id => document.getElementById(id);
+const IN_LOCALE = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);   // online la lettura dei siti non c'e': gira solo con il motore acceso sul computer
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function urlSicuro(u){ u=String(u==null?'':u).trim(); if(!u||u.length>300) return '';
+  if(/^[a-z][a-z0-9+.\-]*:/i.test(u)) return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:'';
+  return /^[^\s"'<>@]+\.[^\s"'<>@]+$/.test(u)?'http://'+u:''; }
+function mailSicura(m){ m=String(m==null?'':m).trim(); return /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(m)?m:''; }
+function telSicuro(t){ t=String(t==null?'':t).trim(); return /^[+\d][\d\s().\-]{5,24}$/.test(t)?t:''; }
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const hostDi = u => String(u||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/:?#]/)[0];
+const nomeChiave = n => norm(n).replace(/[^a-z0-9]+/g,'');
+
+// ---- stato
+let leads = {}, RIGHE = [], MOSTRA = 30, CERCATO = false, selComune = null, emptyMsg = 'Scegli dove cercare e premi «Trova i negozi».';
+let SENZA_CONTATTI = 0, FAST_TOLTI = 0, CATENE_TOLTE = 0;
+let noCli = load('md_no', {});
+const LS_CLASSI = {hi:'Alta priorità', mid:'Buona opportunità', val:'Da valutare', low:'Bassa priorità'};
+const FAR_KM = 60;
+const NEAR_TPL = 'Buongiorno, ho visto {nome} e penso che i nostri dolci di Natale possano piacere ai vostri clienti. Sono {chi}. {abbinamento} Vi lascio un assaggio, senza impegno: se piace ne parliamo, altrimenti nessun problema.{scadenza} Vi preparo anche il listino per i negozi. Posso passare 15 minuti questa settimana?';
+const FAR_TPL_ = 'Buongiorno, ho visto {nome} e penso che i nostri dolci di Natale possano piacere ai vostri clienti. Sono {chi}. {abbinamento} Vi spedisco un assaggio, senza impegno: se piace ne parliamo, altrimenti nessun problema.{scadenza} Vi mando anche il listino per i negozi. Posso chiamarvi 10 minuti questa settimana?';
+const ECOM_TPL = 'Buongiorno, ho visto {nome} e penso che i nostri dolci di Natale possano entrare nel vostro catalogo online. Sono {chi}. {abbinamento} Vi spedisco campioni e listino: se piacciono ai vostri clienti ne parliamo, altrimenti nessun problema.{scadenza} Posso chiamarvi 10 minuti questa settimana?';
+const DIST_TPL = 'Buongiorno, ho visto {nome} e penso che i nostri dolci di Natale possano entrare nel vostro catalogo. Sono {chi}. {abbinamento} Vi mando campioni e listino: se piacciono ai vostri clienti ne parliamo, altrimenti nessun problema.{scadenza} Posso chiamarvi 10 minuti questa settimana?';
+const cfg = load('md_cfg1', {azienda:'', territorio:'', scadenza:'', prodotti:[], tpl:NEAR_TPL, tplFar:FAR_TPL_});
+if(!Array.isArray(cfg.prodotti)) cfg.prodotti=[];
+if(!cfg.tpl) cfg.tpl=NEAR_TPL; if(!cfg.tplFar) cfg.tplFar=FAR_TPL_;
+const saveCfg = () => save('md_cfg1', cfg);
+
+// ---- i miei prodotti
+const miei = () => cfg.prodotti.filter(p=>p.name&&p.name.trim());
+const haTipo = t => miei().some(p=>p.tipo===t);
+function renderProdotti(){
+  $('prodotti').innerHTML = cfg.prodotti.map((p,i)=>`<div class="winerow">
+    <input data-pi="${i}" data-pf="name" value="${esc(p.name)}" placeholder="nome del prodotto (es. Panettone classico 1 kg)" style="flex:2 1 200px">
+    <select data-pi="${i}" data-pf="tipo" style="flex:1 1 170px">${Object.entries(PRODOTTI).map(([k,s])=>`<option value="${k}"${k===p.tipo?' selected':''}>${s.label}</option>`).join('')}</select>
+    <input data-pi="${i}" data-pf="prezzo" value="${esc(p.prezzo||'')}" placeholder="€ ai negozi" type="number" min="1" max="500" step="0.5" style="flex:0 1 110px" title="Prezzo ai negozi (non al pubblico)">
+    <button class="ghost" data-pdel="${i}" title="Togli questo prodotto">Togli</button></div>`).join('')
+    || '<div class="small" style="margin-bottom:8px">Nessun prodotto ancora: aggiungine uno e ti dico a chi proporlo.</div>';
+}
+$('prodotti').addEventListener('input',e=>{ const el=e.target; if(el.dataset.pi==null) return; cfg.prodotti[+el.dataset.pi][el.dataset.pf]=el.value; saveCfg(); render(); });
+$('prodotti').addEventListener('click',e=>{ const b=e.target.closest('[data-pdel]'); if(!b) return; cfg.prodotti.splice(+b.dataset.pdel,1); saveCfg(); renderProdotti(); render(); });
+$('addprod').onclick=()=>{ cfg.prodotti.push({name:'',tipo:'panettone'}); saveCfg(); renderProdotti(); };
+$('azienda').value=cfg.azienda||''; $('territorio').value=cfg.territorio||''; $('scadenza').value=cfg.scadenza||'';
+['azienda','territorio','scadenza'].forEach(k=>$(k).addEventListener('input',()=>{ cfg[k]=$(k).value; saveCfg(); render(); }));
+$('esempio').onclick=e=>{ e.preventDefault();
+  Object.assign(cfg,{azienda:'Pasticceria Esempio',territorio:'Bari',scadenza:'il 5 dicembre',prodotti:[
+    {name:'Panettone classico 1 kg',tipo:'panettone',prezzo:'14'},{name:'Pandoro artigianale',tipo:'pandoro',prezzo:'12'},
+    {name:'Torrone alle mandorle',tipo:'torrone',prezzo:'6'},{name:'Confezione regalo Natale',tipo:'confezione',prezzo:'28'}]});
+  saveCfg(); $('azienda').value=cfg.azienda; $('territorio').value=cfg.territorio; $('scadenza').value=cfg.scadenza; renderProdotti(); render(); };
+$('azzera').onclick=e=>{ e.preventDefault();
+  anaFerma&&anaFerma(); Object.assign(cfg,{azienda:'',territorio:'',scadenza:'',prodotti:[]}); saveCfg();
+  ['azienda','territorio','scadenza','siteurl','comune'].forEach(id=>{ const el=$(id); if(el) el.value=''; });
+  selComune=null; leads={}; CERCATO=false; $('status').textContent=''; $('anastatus').textContent=''; if(typeof anaBarra==='function') anaBarra(null);
+  renderProdotti(); render(); };
+renderProdotti();
+
+// ---- leggi il sito dell'azienda / la brochure: trovo io i prodotti
+const RE_PROD = /panettone|panettoni|pandoro|pandori|torrone|torroni|croccante|cioccolat|biscott|dolcett|amaretti|cantucci|ricciarell|confezion|cesto|cesti|\bbox\b|regalo|gift|struffoli|mostaccioli|cartellate|cassata|pangiallo|pampepato|panforte|colomba|zeppole|marron|candit/i;
+const RE_NO = /cookie|privacy|newsletter|carrello|iscriviti|accedi|spedizion|contatt|chi siamo|condizioni|pagament|copyright|raccont|conquist|omaggio|giornale|premio|intervista/i;
+function tipoDi(n){ n=norm(n);
+  if(/panettone|panettoni/.test(n)) return 'panettone'; if(/pandoro|pandori/.test(n)) return 'pandoro';
+  if(/torron|croccante/.test(n)) return 'torrone'; if(/cioccolat|\bbaci\b/.test(n)) return 'cioccolato';
+  if(/struffoli|mostaccioli|cartellate|cassata|pangiallo|pampepato|panforte|colomba|zeppole/.test(n)) return 'regionali';
+  if(/biscott|dolcett|amaretti|cantucci|ricciarell/.test(n)) return 'biscotti';
+  if(/confezion|cesto|cesti|\bbox\b|regalo|gift/.test(n)) return 'confezione';
+  return 'regionali'; }
+let _anaT=null;
+function anaBarra(f){ const b=$('anaprog'); if(f==null){ b.style.display='none'; b.firstElementChild.style.width='0'; return; } b.style.display='block'; b.firstElementChild.style.width=Math.min(100,f)+'%'; }
+function anaAvvia(secondi){ // il sito si legge in un colpo solo: la barra sale da sola e si completa quando finisce
+  anaFerma(); let f=4; anaBarra(f); const t0=Date.now(); _anaT=setInterval(()=>{ f=4+86*(1-Math.exp(-(Date.now()-t0)/1000/(secondi/2.5))); anaBarra(f); },300); }
+function anaFerma(){ if(_anaT){ clearInterval(_anaT); _anaT=null; } }
+function anaFine(){ anaFerma(); anaBarra(100); setTimeout(()=>anaBarra(null),700); }
+function aggiungiTrovati(lista){   // i prodotti nuovi SOSTITUISCONO quelli vecchi: la lista segue sempre l'ultimo sito o brochure caricati
+  const visti=new Set(), nuova=[];
+  lista.forEach(p=>{ const k=nomeChiave(p.name); if(!k||visti.has(k)) return; visti.add(k); nuova.push({name:p.name,tipo:tipoDi(p.name),prezzo:p.prezzo?String(p.prezzo):''}); });
+  if(!nuova.length) return 0;      // non ho trovato niente: non tocco quello che hai
+  cfg.prodotti=nuova; saveCfg(); renderProdotti(); render(); return nuova.length; }
+$('anago').onclick=async()=>{
+  const u=$('siteurl').value.trim(), st=$('anastatus'), b=$('anago');
+  if(!u){ st.textContent='Scrivi prima l\'indirizzo del tuo sito.'; return; }
+  b.disabled=true; st.textContent='Sto leggendo il tuo sito. Ci vogliono circa 20 secondi.'; anaAvvia(25);
+  try{
+    let r; try{ r=await fetch('/api/produttore?url='+encodeURIComponent(u)); }catch(e){ throw new Error('NOSERVER'); }
+    let j; try{ j=await r.json(); }catch(e){ throw new Error('NOSERVER'); }
+    if(!r.ok) throw new Error(j.errore||('errore '+r.status));
+    $('azienda').value=cfg.azienda=j.azienda||'';
+    $('territorio').value=cfg.territorio=j.paese||''; saveCfg();
+    const n=aggiungiTrovati(j.prodotti||[]);
+    st.textContent = n ? `Ho letto ${j.pagine} pagine e trovato ${n} prodotti. Ho sostituito i prodotti di prima con questi: controllali qui sotto, togli quelli sbagliati e correggi il tipo.` : (j.prodotti&&j.prodotti.length?'Ho trovato solo prodotti che hai già inseriti.':'Non ho trovato prodotti natalizi sul sito. Aggiungili a mano.');
+  }catch(e){ st.textContent = e.message==='NOSERVER' ? (IN_LOCALE?'Per leggere un sito serve il motore acceso: apri Avvia.command.':'La lettura del sito non è disponibile in questa versione online: aggiungi i prodotti a mano.') : 'Non ci sono riuscito: '+e.message; }
+  anaFine(); b.disabled=false; };
+// ---- tipi e filtri
+$('types').innerHTML = Object.entries(TYPES).map(([k,t])=>`<label class="chip"><input type="checkbox" value="${k}" checked> ${t.label}</label>`).join('');
+$('ftype').innerHTML = '<option value="">Tutti</option>'+Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.label}</option>`).join('');
+$('tpl').value=cfg.tpl; $('tplFar').value=cfg.tplFar;
+$('tpl').addEventListener('input',()=>{ cfg.tpl=$('tpl').value; saveCfg(); render(); });
+$('tplFar').addEventListener('input',()=>{ cfg.tplFar=$('tplFar').value; saveCfg(); render(); });
+
+// ---- ricerca per comune
+const META = window.MV_META || null, COMUNI = window.MV_COMUNI || [];
+(function(){ if(META&&COMUNI.length) return;
+  $('datawarn').innerHTML = location.protocol==='data:' ? '<b>Questa è solo un\'anteprima e non vede i dati.</b> Apri il sito dal suo indirizzo.' : 'Non trovo i dati: serve la cartella <b>dati</b> accanto a index.html.'; })();
+const comuneLabel = c => c[0]+(c[1]?' ('+c[1]+')':'');
+function suggest(q){ q=norm(q.trim()); if(q.length<2) return []; const starts=[], has=[];
+  for(const c of COMUNI){ const n=norm(c[0]); if(n.startsWith(q)) starts.push(c); else if(has.length<12 && n.includes(q)) has.push(c); if(starts.length>=12) break; }
+  return starts.concat(has).slice(0,12); }
+function showSugg(){ const list=suggest($('comune').value), box=$('sugg');
+  if(!list.length){ box.style.display='none'; return; }
+  box.innerHTML=list.map((c,i)=>`<div data-i="${i}"><b>${esc(c[0])}</b> <span class="small">${esc(c[1]?c[1]+', ':'')}${esc(c[2])}</span></div>`).join('');
+  box.style.display='block'; box._list=list; }
+function pickComune(c){ selComune=c; $('comune').value=comuneLabel(c); $('sugg').style.display='none'; }
+$('comune').addEventListener('input',()=>{ selComune=null; $('comune').style.outline=''; showSugg(); });
+$('comune').addEventListener('keydown',e=>{ if(e.key==='Enter'){ const l=$('sugg')._list; if($('sugg').style.display!=='none'&&l&&l.length&&!selComune) pickComune(l[0]); $('go').click(); } });
+$('sugg').addEventListener('mousedown',e=>{ const d=e.target.closest('[data-i]'); if(d){ e.preventDefault(); pickComune($('sugg')._list[+d.dataset.i]); } });
+document.addEventListener('click',e=>{ if(!e.target.closest('#comune')&&!e.target.closest('#sugg')) $('sugg').style.display='none'; });
+function loadTile(key){ return new Promise(res=>{
+  if(window.MV_T&&window.MV_T[key]) return res(window.MV_T[key]);
+  const sc=document.createElement('script'); sc.src='dati/t/'+key+'.js';
+  sc.onload=()=>res((window.MV_T&&window.MV_T[key])||[]); sc.onerror=()=>res([]); document.head.appendChild(sc); }); }
+function dist(a,b,c,d){ const R=6371,t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b);
+  const h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+async function cercaNeiDati(g,R,sel){
+  if(!META) throw new Error('non trovo i dati');
+  const T=META.tile, dLat=R/111000, dLon=R/(111000*Math.cos(g.lat*Math.PI/180));
+  const have=new Set(META.tiles), keys=[];
+  for(let ix=Math.floor((g.lon-dLon)/T); ix<=Math.floor((g.lon+dLon)/T); ix++)
+    for(let iy=Math.floor((g.lat-dLat)/T); iy<=Math.floor((g.lat+dLat)/T); iy++){ const k=ix+'_'+iy; if(have.has(k)) keys.push(k); }
+  $('status').textContent='Leggo i dati di quel comune...';
+  const parts=await Promise.all(keys.map(loadTile)), out=[];
+  if(sel.includes('ecommerce')) parts.push((window.MV_ECOMMERCE||[]).map(o=>Object.assign(o.slice(),{_naz:1})));
+  for(const arr of parts) for(const o of arr){
+    const k=T2K[o[2]]; if(!sel.includes(k)) continue;
+    if(!o._naz && dist(g.lat,g.lon,o[9],o[10])*1000>R) continue;
+    out.push({_id:'o'+o[0],_k:k,lat:o[9],lon:o[10],_addr:o[8],_soc:o[7],tags:{name:o[1],phone:o[4],website:o[5],email:o[6],cuisine:o[3]}});
+  }
+  return out;
+}
+
+// ---- contatti
+function phoneDigits(p){ let d=String(p).replace(/[^\d+]/g,''); if(d.startsWith('+')) d=d.slice(1); else if(d.startsWith('00')) d=d.slice(2); else if(d.startsWith('3')&&d.length>=9&&d.length<=10) d='39'+d; return d; }
+const isMobileIT = d => /^393\d{8,9}$/.test(d);
+function canale(l){ const t=telSicuro(l.phone), d=t?phoneDigits(t):''; return d&&isMobileIT(d)?0 : mailSicura(l.email)?1 : t?2 : 3; }
+function etichettaLink(u){ const h=hostDi(u);
+  return /(^|\.)instagram\.com$|^instagr\.am$/.test(h)?'Instagram' : /(^|\.)(facebook\.com|fb\.com|fb\.me)$/.test(h)?'Facebook' : /(^|\.)tiktok\.com$/.test(h)?'TikTok' : 'Sito'; }
+function fmtTel(t){ let d=String(t||'').replace(/[^\d]/g,''); if(String(t||'').trim().startsWith('00')) d=d.replace(/^00/,'');
+  if(d.startsWith('39')&&d.length>=11) d=d.slice(2); else if(!(d.startsWith('3')||d.startsWith('0'))||d.length<6||d.length>11) return t;
+  return '+39 '+(d.startsWith('3')?d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6):d.slice(0,4)+' '+d.slice(4)); }
+// fuori dall'elenco: fast food e simili, e le grandi catene (non hanno un titolare a cui scrivere)
+const FAST_CAT = /^(fast food restaurant|doner kebab restaurant|burger restaurant|chicken restaurant|hot dog restaurant|fish and chips restaurant|taco restaurant|restaurant equipment and supply|piadina restaurant|poke restaurant|diner|sandwich shop|street food|food stand|food truck|food court)$/;
+const FAST_NOME = /\b(kebab|kebap|doner|döner|shawarma|mc ?donald'?s?|burger king|kfc|fast ?food|hot ?dog|fried chicken|piadin\w*|rosticc\w*|panin\w*|poke|poké|friggitori\w*|street ?food|diner)\b/i;
+const CATENE = /(^|[^a-zà-ÿ])(conad|coop|ipercoop|unicoop|incoop|carrefour|eurospin|lidl|md\s+(discount|s\.?\s?p\.?\s?a)|despar|eurospar|interspar|esselunga|pam|supermercat\w*\s+tigre|tigre\s+amico|famila|simply|sigma|todis|penny|aldi|auchan|bennet|iper|unes|u2|iperal|decò|deco|crai|in['’]s|naturas[iì]|natura\s?s[iì]|prix|ard\s+discount|dok|sole\s?365|ekom|italmark|et\s+supermercati|prestofresco|spazio\s+conad|tigotà|tigota|ovs|oviesse|upim|coin|rinascente|mediaworld|unieuro|ikea|leroy merlin|zara|h&m|primark|flying tiger|thun|yankee candle|pandora|swarovski|kiko|stroili|bluespirit|douglas|sephora|acqua e sapone|feltrinelli|mondadori store|venchi|lindt|bialetti|mccaf|chef express|autogrill|starbucks|costa coffee|decathlon|tezenis|calzedonia|intimissimi)($|[^a-zà-ÿ])/i;
+const fastFood = l => FAST_CAT.test(l.cucina||'') || FAST_NOME.test(l.nome||'');
+const catena = l => CATENE.test(l.nome||'');
+
+// ---- sede e distanza
+let _sedeKey=null,_sede=null;
+function sede(){ const t=(cfg.territorio||'').trim(); if(t!==_sedeKey){ _sedeKey=t; const n=norm(t.split(/[(,]/)[0].trim()); _sede=n?(COMUNI.find(c=>norm(c[0])===n)||null):null; } return _sede; }
+function kmSede(l){ if(l.type==='ecommerce') return null; const s=sede(); return s?Math.round(dist(s[3],s[4],l.lat,l.lon)):null; }
+
+// ---- punteggio: DUE numeri diversi
+// Idoneita' (0-100): quanto il negozio e' adatto ai tuoi dolci. Raggiungibilita' (0-100): quanto e' facile contattarlo.
+// Regole mie, non tarate su clienti veri.
+const RE_TIPICO = /gastronom|delizi|bottega|salumeri|prodotti tipici|gourmet|dispensa|special|tipic|sapori|golos|emporio|antica|tradizion/i;
+const RE_REGALO = /gift|regal|idee|bomboniere|cesti|casa dolce/i;
+const RE_DOLCI = /pasticc|dolceria|dolci|\btort[ae]\b|\bcake|biscottific|cioccolat|confetteri|forno|panific|gelat|torrone|panettoni/i;
+let locInfo = load('md_siti', {});       // cosa dice il sito di ogni negozio (per indirizzo, ricordato 30 giorni)
+function letto(l){ const h=hostDi(l.web); const x=h&&locInfo[h]; return x&&x.vivo?x:null; }
+function punteggio(l){
+  const parti=[]; let s=TYPES[l.type].base;
+  parti.push(['Tipo di negozio ('+TYPES[l.type].label.toLowerCase()+')', TYPES[l.type].base]);
+  const add=(txt,v)=>{ if(v){ s+=v; parti.push([txt,v]); } };
+  if(haTipo('confezione') && ['regali','enoteca','bottega','ecommerce'].includes(l.type)) add('Hai confezioni regalo: questo negozio le vende',l.type==='regali'?8:5);
+  if(haTipo('confezione') && ['alimentari','cioccolato'].includes(l.type)) add('Hai confezioni regalo: si vendono bene in questo tipo di negozio',4);
+  if((haTipo('panettone')||haTipo('pandoro')) && ['winebar','hotel','ristorante','caffetteria'].includes(l.type)) add('Panettone e pandoro vanno bene per colazione e fine pasto',6);
+  if(haTipo('cioccolato') && ['enoteca','regali'].includes(l.type)) add('Il cioccolato si vende bene qui',3);
+  if(haTipo('torrone') && ['bottega','enoteca'].includes(l.type)) add('Il torrone sta bene accanto ai prodotti tipici',3);
+  if(RE_TIPICO.test(l.nome)) add('Il nome parla di prodotti tipici o gastronomia',6);
+  if(RE_REGALO.test(l.nome)) add('Il nome parla di regali',4);
+  const li=letto(l);
+  if(li){ // cosa dice il suo sito
+    if(li.dolci>0) add('Il sito parla di panettoni, pandori, torroni o dolci di Natale',8);
+    if(li.natale>=3) add('Il sito parla spesso di Natale e feste',4);
+    if(li.regali>=3) add('Il sito parla di regali, cesti e confezioni',4);
+    if(li.artigianale>=2) add('Il sito parla di prodotti artigianali o tipici',4);
+    if(li.shop>0) add('Vende online',2);
+    if(li.proprio>=2 && li.dolci>=3) add('Dice di produrre i dolci in proprio: potrebbe essere un concorrente',-8);
+  }
+  const dolci = l.type!=='ecommerce' && RE_DOLCI.test(l.nome);
+  if(dolci) add('Il nome fa pensare che produca dolci in proprio: potrebbe essere un concorrente',l.type==='cioccolato'?-10:-30);
+  s=Math.max(0,Math.min(100,Math.round(s)));
+  // raggiungibilita': solo contatti e distanza
+  const rp=[]; let r=30; rp.push(['Base',30]);
+  const radd=(txt,v)=>{ r+=v; rp.push([txt,v]); };
+  const c=canale(l); if(c===0) radd('Ha un cellulare: WhatsApp',45); else if(c===1) radd('Ha un\'email',30); else radd('Ha solo un telefono fisso',15);
+  if(l.web) radd('Ha un sito',10);
+  if(l.type==='ecommerce') radd('Vende in tutta Italia: si spedisce',10);
+  else if(l.kmSede!=null){ if(l.kmSede<=30) radd('È vicino alla tua sede',15); else if(l.kmSede<=60) radd('È abbastanza vicino alla tua sede',8); else if(l.kmSede>200) radd('È molto lontano: si può solo spedire',-15); }
+  r=Math.max(0,Math.min(100,Math.round(r)));
+  return {lead:s, classe:s>=65?'hi':s>=50?'mid':s>=38?'val':'low', parti, dolci, rag:r, ragClasse:r>=70?'alta':r>=45?'media':'bassa', ragParti:rp, sito:li};
+}
+const leadN = l => { const p=punteggio(l); return p.lead+p.rag/1000; };
+function nascosto(l){ const k=nomeChiave(l.nome); if(noCli[l.id]||Object.values(noCli).some(x=>x.k===k)) return 'tu'; return ''; }
+
+// ---- cosa proporre e messaggio
+function elencoProdotti(){ const n=miei().map(p=>p.name.trim()); return n.length>1 ? n.slice(0,-1).join(', ')+' e '+n[n.length-1] : (n[0]||'i nostri dolci di Natale'); }
+function fraseProdotti(){ const t=[...new Set(miei().map(p=>PRODOTTI[p.tipo]&&PRODOTTI[p.tipo].frase).filter(Boolean))]; return t.length>1 ? t.slice(0,-1).join(', ')+' e '+t[t.length-1] : (t[0]||'i nostri dolci'); }
+function proposta(l){
+  const f=fraseProdotti(), np=miei().length;
+  if(!np) return '';
+  const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+  switch(l.type){
+    case 'bottega': return `${cap(f)} stanno bene sullo scaffale accanto ai prodotti tipici e sono pensati per i regali di Natale.`;
+    case 'enoteca': return `Pensiamo a ${f} in abbinamento a uno spumante o a un passito, per i clienti che comprano vino per le feste.`;
+    case 'regali': return haTipo('confezione') ? 'Abbiamo confezioni regalo pronte per Natale, anche per le aziende.' : `Abbiamo ${f} adatti ai regali di Natale.`;
+    case 'hotel': return `${cap(f)}: adatti alla colazione e come omaggio per gli ospiti durante le feste.`;
+    case 'winebar': return `${cap(f)}: da servire con il caffè o con un vino dolce a fine serata.`;
+    case 'alimentari': return `${cap(f)} per lo scaffale delle feste, con un listino fatto per i negozi di quartiere.`;
+    case 'cioccolato': return `${cap(f)} accanto al cioccolato: un regalo di Natale in più per chi viene da voi, senza farvi concorrenza.`;
+    case 'caffetteria': return `${cap(f)} da servire a fetta con il caffè, e da vendere confezionati a chi passa per la colazione.`;
+    case 'ristorante': return `${cap(f)} per il fine pasto dei menu delle feste.`;
+    case 'catering': return `${cap(f)} per i buffet e i menu delle feste.`;
+    case 'ecommerce': return `Abbiamo ${f} in quantità limitate: un regalo di Natale che i vostri clienti online non trovano dappertutto.`;
+    case 'distributore': return np>1 ? `Abbiamo una linea di ${np} prodotti natalizi pronta per la vostra rete.` : `Abbiamo ${f}, pronto per la vostra rete.`;
+  }
+  return '';
+}
+function chiSono(){ const a=(cfg.azienda||'').trim(), t=(cfg.territorio||'').trim(); return a ? (t ? a+', di '+t : a) : 'un produttore di dolci'; }
+function msgFor(l){
+  const lontano = l.kmSede!=null && l.kmSede>FAR_KM;
+  const tpl = l.type==='ecommerce' ? ECOM_TPL : l.type==='distributore' ? DIST_TPL : lontano ? cfg.tplFar : cfg.tpl;
+  const sc=(cfg.scadenza||'').trim();
+  const val={abbinamento:proposta(l), nome:l.nome, chi:chiSono(), prodotti:elencoProdotti(), scadenza: sc?' Per Natale chiudiamo gli ordini '+sc+'.':''};
+  return tpl.replace(/\{(\w+)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(val,k)?val[k]:m).replace(/\s{2,}/g,' ').replace(/ \./g,'.');
+}
+const IC={
+  wa:'<svg class="ic fill" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>',
+  mail:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>',
+  tel:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'
+};
+function actions(l){
+  const out=[], m=msgFor(l), tel=telSicuro(l.phone), mail=mailSicura(l.email), d=tel?phoneDigits(tel):'', wa=d&&isMobileIT(d);
+  if(wa) out.push(`<a class="main" target="_blank" rel="noopener noreferrer" href="https://wa.me/${d}?text=${encodeURIComponent(m)}">${IC.wa}WhatsApp</a>`);
+  if(mail) out.push(`<a class="${wa?'':'main'}" href="mailto:${esc(mail)}?subject=${encodeURIComponent('Dolci di Natale per '+l.nome)}&body=${encodeURIComponent(m)}">${IC.mail}Email</a>`);
+  if(tel) out.push(`<a class="${wa||mail?'':'main'}" href="tel:${esc(tel.replace(/[^\d+]/g,''))}">${IC.tel}Chiama</a>`);
+  return out.join('');
+}
+
+// ---- lettura dei siti dei negozi (serve Avvia.command: il browser da solo non puo' leggere altri siti)
+const AUTO_SITI = 30, GIORNI = 30;
+let autoGiro = 0, serverSiti = true;
+(function potatura(){ const lim=Date.now()-GIORNI*864e5; let m=false; Object.keys(locInfo).forEach(h=>{ if(!locInfo[h]||!locInfo[h].t||locInfo[h].t<lim){ delete locInfo[h]; m=true; } }); if(m) save('md_siti',locInfo); })();
+async function leggiSito(l){
+  const h=hostDi(l.web); if(!h) return null;
+  if(locInfo[h]) return locInfo[h];
+  let j; try{ const r=await fetch('/api/sito?url='+encodeURIComponent(l.web)); if(!r.ok) throw 0; j=await r.json(); }catch(e){ serverSiti=false; return null; }
+  j.t=Date.now(); locInfo[h]=j; save('md_siti',locInfo); return j;
+}
+function progres(f,t){ const b=$('autoprog'); b.style.display=t?'block':'none'; b.firstElementChild.style.width=(t?Math.min(100,f/t*100):0)+'%'; }
+async function leggiSitiPrimi(n){ n=n||AUTO_SITI;
+  const giro=++autoGiro;
+  const lista=filtered().filter(l=>l.web&&!locInfo[hostDi(l.web)]).slice(0,n);
+  if(!lista.length){ $('autositi').textContent='Ho già letto tutti i siti di questo elenco.'; progres(0,0); return; }
+  for(let i=0;i<lista.length;i++){
+    if(giro!==autoGiro) return;
+    $('autositi').textContent=`Leggo i siti dei primi negozi (${i+1} di ${lista.length}): così il punteggio sa cosa dicono di Natale e di dolci.`; progres(i,lista.length);
+    const r=await leggiSito(lista[i]);
+    if(r===null && !serverSiti){ $('autositi').textContent=(IN_LOCALE?'Per leggere i siti dei negozi apri il motore con Avvia.command: da qui non posso.':'La lettura dei siti dei negozi non è disponibile in questa versione online.'); progres(0,0); return; }
+    if(i%5===4) render();
+  }
+  if(giro===autoGiro){ const resto=filtered().filter(l=>l.web&&!locInfo[hostDi(l.web)]).length; $('autositi').innerHTML=`Ho letto ${lista.length} siti.`+(resto?` <a href="#" id="altriSiti">Leggi altri 30 (ne restano ${resto})</a>`:''); progres(0,0); render(); }
+}
+$('autositi').addEventListener('click',e=>{ if(e.target.id==='altriSiti'){ e.preventDefault(); leggiSitiPrimi(30); } });
+$('rows').addEventListener('click',async e=>{ const b=e.target.closest('[data-leggi]'); if(!b) return; const l=leads[b.dataset.leggi]; if(!l) return;
+  b.disabled=true; b.textContent='Leggo il sito...'; const r=await leggiSito(l);
+  if(r===null) b.textContent=IN_LOCALE?'Serve Avvia.command per leggere i siti':'Non disponibile online'; else render(); });
+
+// ---- elenco
+function filtered(){
+  const q=$('q').value.toLowerCase(), t=$('ftype').value, c=$('fcontact').value, fs=$('fsede').value, ord=$('fordine').value;
+  let rows=Object.values(leads).filter(l=>($('fnasc').checked||!nascosto(l)) && (!t||l.type===t) && (!q||(l.nome+' '+l.addr).toLowerCase().includes(q)) && (c===''||canale(l)<=+c)
+    && (!fs||(l.kmSede!=null&&l.kmSede<=+fs)));
+  rows.sort((a,b)=> ord==='sede' ? (a.kmSede==null)-(b.kmSede==null)||a.kmSede-b.kmSede : ord==='canale' ? canale(a)-canale(b)||leadN(b)-leadN(a) : leadN(b)-leadN(a)||canale(a)-canale(b)||a.km-b.km);
+  return rows;
+}
+function card(l){
+  const ps=punteggio(l), nasc=nascosto(l);
+  const web=urlSicuro(l.web), soc=urlSicuro(l.soc), tel=telSicuro(l.phone), mail=mailSicura(l.email), visti=new Set();
+  const link=u=>{ if(!u) return ''; const e=etichettaLink(u); if(visti.has(e)) return ''; visti.add(e); return `<a target="_blank" rel="noopener noreferrer" href="${esc(u)}">${e}</a>`; };
+  const contatti=[tel?`<span>${IC.tel}${esc(fmtTel(tel))}</span>`:'', mail?`<span>${IC.mail}${esc(mail)}</span>`:'', link(web), link(soc)].filter(Boolean).join('');
+  const prop=proposta(l);
+  return `<article class="lead" data-lid="${esc(l.id)}">
+    <div class="score ${ps.classe}" title="Punteggio da 0 a 100: da chi partire. È una stima, non una garanzia">${ps.lead}</div>
+    <div>
+      <div class="name">${esc(l.nome)}<span class="prio ${ps.classe}">${LS_CLASSI[ps.classe]}</span>${nasc?'<span class="prio prod">Tolto da te</span>':ps.dolci?'<span class="prio dub">Forse produce dolci: verifica</span>':''}</div>
+      <div class="small" style="margin:2px 0 4px">Idoneità <b>${ps.lead}</b> · Raggiungibilità <b>${ps.ragClasse}</b> (${ps.rag})${ps.sito?' · sito letto':''}</div>
+      <div class="meta">${esc(TYPES[l.type].label)} · ${l.type==='ecommerce'?'vende online in tutta Italia':(l.kmSede!=null?'<b>a '+l.kmSede+' km da te</b>'+(l.kmSede>FAR_KM?' · spedisci':''):l.km+' km dal comune cercato')}${l.addr?' · '+esc(l.addr):''}</div>
+      ${prop?`<div class="proponi">${esc(prop)}</div>`:'<div class="proponi small">Aggiungi i tuoi prodotti al punto 1 per vedere cosa proporre.</div>'}
+      ${ps.sito&&(ps.sito.dolci>0||ps.sito.natale>=3||ps.sito.regali>=3)?`<div class="small" style="margin-top:6px">Dal suo sito: ${esc([ps.sito.dolci>0?'parla di panettoni e dolci di Natale':'', ps.sito.natale>=3?'parla di Natale':'', ps.sito.regali>=3?'regali e cesti':'', ps.sito.artigianale>=2?'prodotti artigianali':'', ps.sito.shop>0?'vende online':'', ps.sito.proprio>=2&&ps.sito.dolci>=3?'forse produce dolci in proprio':''].filter(Boolean).join(' · '))}</div>`:''}
+      <div class="contacts">${contatti||'<span class="small">Nessun contatto in elenco: usa la mappa.</span>'}</div>
+      <details style="margin-top:8px"><summary class="small" style="font-weight:600">Perché questo punteggio</summary>
+        <div class="small" style="margin-top:6px;font-weight:600">Idoneità ${ps.lead}</div>
+        <ul class="small" style="margin:2px 0 0;padding-left:18px">${ps.parti.map(([t,v],i)=>`<li>${esc(t)}: <b>${i?(v>0?'+':'')+v:v}</b></li>`).join('')}</ul>
+        <div class="small" style="margin-top:6px;font-weight:600">Raggiungibilità ${ps.rag}</div>
+        <ul class="small" style="margin:2px 0 0;padding-left:18px">${ps.ragParti.map(([t,v],i)=>`<li>${esc(t)}: <b>${i?(v>0?'+':'')+v:v}</b></li>`).join('')}</ul>
+        ${l.web&&!ps.sito?`<button class="lnk" data-leggi="${esc(l.id)}" style="margin-top:6px">Leggi il sito di questo negozio</button>`:''}</details>
+    </div>
+    <div class="side">
+      <div class="act">${actions(l)}</div>
+      <div class="sub">
+        <a class="lnk" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lon}">Mappa</a>
+        ${nasc ? `<button class="lnk" data-ripr="${esc(l.id)}">Rimetti in elenco</button>` : `<button class="lnk" data-nocli="${esc(l.id)}" title="Lo tolgo dall'elenco e non te lo ripropongo">Non è un cliente</button>`}
+      </div>
+    </div>
+  </article>`;
+}
+function render(){
+  if(sede()!==undefined){ for(const l of Object.values(leads)) l.kmSede=kmSede(l);
+    const ok=!!sede(); $('fsede').disabled=!ok; $('fordine').querySelector('option[value=sede]').disabled=!ok; if(!ok){ $('fsede').value=''; if($('fordine').value==='sede') $('fordine').value='prob'; } }
+  { const h=$('nohint'), manca=!miei().length; h.style.display=manca?'block':'none';
+    h.textContent=manca?'Dimmi che dolci produci e ti dico a chi proporli: aggiungi i prodotti al punto 1.':''; }
+  const nTu=Object.values(leads).filter(l=>nascosto(l)).length;
+  { const b=$('nascosti'); b.style.display=nTu?'flex':'none'; $('nasctxt').textContent='Nascosti dall\'elenco: '+nTu+(nTu===1?' tolto da te.':' tolti da te.'); if(!nTu) $('fnasc').checked=false; }
+  const rows=filtered();
+  $('empty').textContent=rows.length?'':(Object.keys(leads).length?'I filtri nascondono tutti i negozi trovati. Allarga i filtri qui sopra per rivederli.':emptyMsg); $('empty').style.display=rows.length?'none':'block';
+  $('count').textContent = rows.length ? `${rows.length} negozi${rows.length>MOSTRA?' · ne vedi '+Math.min(MOSTRA,rows.length)+', i migliori in cima':''}` : '';
+  { const mostra=CERCATO||Object.keys(leads).length>0;
+    ['legenda','barra','filtri'].forEach(id=>{ const e=$(id); if(e&&!mostra) e.style.display='none'; else if(e) e.style.display=''; });
+    if(!mostra) $('empty').style.display='none'; $('filtri').hidden = $('bfiltra').getAttribute('aria-expanded')!=='true'; }
+  RIGHE=rows.slice(0,MOSTRA);
+  $('altri').innerHTML = rows.length>MOSTRA ? `<button class="ghost" id="piu">Mostra altri ${Math.min(30,rows.length-MOSTRA)} negozi</button>` : '';
+  $('rows').innerHTML=RIGHE.map(card).join('');
+}
+$('bfiltra').addEventListener('click',()=>{ const f=$('filtri'); f.hidden=!f.hidden; $('bfiltra').setAttribute('aria-expanded',String(!f.hidden)); });
+['q','ftype','fcontact','fsede','fordine','fnasc'].forEach(id=>$(id).addEventListener('input',()=>{ MOSTRA=30; render(); }));
+$('altri').addEventListener('click',e=>{ if(e.target.id==='piu'){ MOSTRA+=30; render(); } });
+$('rows').addEventListener('click',e=>{
+  const no=e.target.closest('[data-nocli]'), ri=e.target.closest('[data-ripr]');
+  if(no){ const l=leads[no.dataset.nocli]; if(!l) return; noCli[l.id]={nome:l.nome,k:nomeChiave(l.nome),data:new Date().toISOString().slice(0,10)}; }
+  else if(ri){ const l=leads[ri.dataset.ripr]; if(!l) return; const k=nomeChiave(l.nome); Object.keys(noCli).forEach(id=>{ if(id===l.id||noCli[id].k===k) delete noCli[id]; }); }
+  else return;
+  save('md_no',noCli); render();
+});
+
+const PRIO_TIPO=['ristorante','hotel','enoteca','bottega','regali','cioccolato','alimentari','catering','distributore','ecommerce','winebar','caffetteria'];   // se lo stesso locale e' in due tipi vince il piu' specifico
+// ---- il pulsante "Trova i negozi"
+$('go').onclick = async ()=>{
+  const stop=(msg,campo)=>{ $('status').textContent=msg; $('status').style.cssText='color:var(--warn);font-weight:600;margin-top:10px'; $('status').scrollIntoView({block:'center',behavior:'smooth'}); emptyMsg=msg; leads={}; if(campo){ $('comune').style.outline='2px solid var(--wine)'; $('comune').focus(); } render(); };
+  $('comune').style.outline='';
+  const sel=[...document.querySelectorAll('#types input:checked')].map(i=>i.value);
+  if(!META||!COMUNI.length) return stop('Non trovo i dati: serve la cartella dati accanto a index.html.');
+  const scritto=$('comune').value.trim();
+  let sc=(selComune && $('comune').value===comuneLabel(selComune)) ? selComune : (suggest($('comune').value)[0]||null);
+  if(!sc && !scritto && cfg.territorio){ const n=norm(cfg.territorio.split('(')[0].trim()); sc=COMUNI.find(c=>norm(c[0])===n)||null; }
+  if(!sc) return stop(scritto?'Non trovo il comune «'+scritto.slice(0,40)+'». Scrivi almeno due lettere e scegli dall\'elenco che compare.':'Scrivi il nome di un comune (per esempio Foggia), scegli dall\'elenco e premi «Trova i negozi».',true);
+  if(!sel.length) return stop('Scegli almeno un tipo di negozio.');
+  const R=Math.min(30,Math.max(1,+$('radius').value||10))*1000;
+  $('status').style.cssText=''; $('go').disabled=true; CERCATO=true; MOSTRA=30; leads={}; render();
+  try{
+    if(!selComune) pickComune(sc);
+    const g={lat:sc[3],lon:sc[4],name:sc[0]};
+    $('status').textContent='Cerco i negozi intorno a '+g.name+'...';
+    const elements=await cercaNeiDati(g,R,sel);
+    for(const el of elements){
+      const t=el.tags||{}, lat=el.lat; if(lat==null||!el._k) continue;
+      const lead={id:el._id, nome:String(t.name||'').slice(0,120), type:el._k, addr:String(el._addr||'').slice(0,200), soc:urlSicuro(el._soc),
+        cucina:(t.cuisine||'').replace(/_/g,' '), phone:telSicuro(t.phone), email:mailSicura(t.email), web:urlSicuro(t.website),
+        lat, lon:el.lon, km:Math.round(dist(g.lat,g.lon,lat,el.lon)*10)/10};
+      lead.kmSede=kmSede(lead); leads[lead.id]=lead;
+    }
+    { // doppioni: stesso nome + una prova in comune (entro 1 km, telefono, email, sito o indirizzo) = un solo negozio
+      const nk=l=>norm(l.nome).replace(/[^a-z0-9]+/g,'');
+      const tk=l=>{ const d=(l.phone||'').replace(/\D/g,'').replace(/^(00)?39(?=\d{8,})/,''); return d.length>=6?d:''; };
+      const hk=l=>hostDi(l.web), mk=l=>(l.email||'').toLowerCase();
+      const ak=l=>norm(l.addr||'').replace(/\b(km|snc|n|nr|civico)\b/g,' ').replace(/[^a-z]+/g,'');
+      const stesso=(a,b)=>dist(a.lat,a.lon,b.lat,b.lon)<=1||(tk(a)&&tk(a)===tk(b))||(mk(a)&&mk(a)===mk(b))||(hk(a)&&hk(a)===hk(b))||(ak(a).length>=8&&ak(a)===ak(b));
+      const punti=l=>(l.phone?2:0)+(l.email?2:0)+(l.web?1:0)+(l.soc?1:0);
+      const gruppi={}; Object.values(leads).forEach(l=>{ const k=nk(l); if(k) (gruppi[k]=gruppi[k]||[]).push(l); });
+      Object.values(gruppi).forEach(gr=>{ const tenuti=[];
+        gr.sort((a,b)=>punti(b)-punti(a)).forEach(l=>{ const t=tenuti.find(t=>stesso(t,l));
+          if(t){ ['phone','email','web','soc','addr','cucina'].forEach(c=>{ if(!t[c]&&l[c]) t[c]=l[c]; }); if(PRIO_TIPO.indexOf(l.type)<PRIO_TIPO.indexOf(t.type)) t.type=l.type; delete leads[l.id]; } else tenuti.push(l); }); });
+      // lo stesso locale registrato con due categorie e nomi quasi uguali («Mareria» ristorante e «Mareria. Bottega del mare» bar):
+      // entro 80 m e uno dei due nomi inizia come l'altro = un solo locale, col tipo piu' specifico
+      { const PRI=['ristorante','hotel','enoteca','bottega','regali','catering','winebar','caffetteria','alimentari'];
+        const pr=t=>{ const i=PRI.indexOf(t); return i<0?99:i; };
+        const lista=Object.values(leads).filter(l=>l.type!=='ecommerce').sort((a,b)=>a.lat-b.lat);
+        for(let i=0;i<lista.length;i++){ const a=lista[i]; if(!leads[a.id]) continue;
+          for(let j=i+1;j<lista.length&&lista[j].lat-a.lat<0.0009;j++){ const b=lista[j]; if(!leads[b.id]||!leads[a.id]||a.type===b.type) continue;
+            const na=nk(a), nb=nk(b); if(na.length<5||nb.length<5) continue;
+            if(!(na.startsWith(nb)||nb.startsWith(na))) continue;
+            if(dist(a.lat,a.lon,b.lat,b.lon)>0.08) continue;
+            const t=pr(a.type)<=pr(b.type)?a:b, o=t===a?b:a;
+            ['phone','email','web','soc','addr'].forEach(c=>{ if(!t[c]&&o[c]) t[c]=o[c]; });
+            if(canale(o)<canale(t)&&o.phone) t.phone=o.phone;       // tengo il contatto migliore (WhatsApp prima)
+            delete leads[o.id]; } } }
+      let senza=0, fast=0, cat=0;
+      Object.values(leads).forEach(l=>{ if(!l.phone&&!l.email){ delete leads[l.id]; senza++; } else if(fastFood(l)){ delete leads[l.id]; fast++; } else if(catena(l)){ delete leads[l.id]; cat++; } });
+      SENZA_CONTATTI=senza; FAST_TOLTI=fast; CATENE_TOLTE=cat;
+    }
+    const tot=Object.keys(leads).length, ne=Object.values(leads).filter(l=>l.type==='ecommerce').length, nl=tot-ne;
+    const tolti=[SENZA_CONTATTI?SENZA_CONTATTI+' senza telefono né email':'',FAST_TOLTI?FAST_TOLTI+' fast food e simili':'',CATENE_TOLTE?CATENE_TOLTE+' catene e supermercati':''].filter(Boolean);
+    $('status').textContent = tot ? [nl?`Ho trovato ${nl} negozi vicino a ${g.name}`:'', ne?`${nl?'e ':'Ho trovato '}${ne} negozi online in tutta Italia`:''].filter(Boolean).join(' ')+'.'+(tolti.length?' Ne ho tolti: '+tolti.join(', ')+'.':'') : 'Nessun negozio trovato: prova ad aumentare i km o a scegliere altri tipi.';
+    emptyMsg='Nessun negozio entro '+(R/1000)+' km da '+g.name+' con i tipi scelti. Aumenta i km (massimo 30), scegli più tipi o prova un comune più grande.';
+    autoGiro++; $('autositi').textContent=''; progres(0,0); render(); if(tot) $('risultati').scrollIntoView({behavior:'smooth',block:'start'});
+    if(tot) leggiSitiPrimi();
+  }catch(e){ $('status').textContent='Qualcosa non ha funzionato: '+e.message+'.'; emptyMsg='Qualcosa non ha funzionato: '+e.message+'.'; render(); }
+  $('go').disabled=false;
+};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+(window.MV_T=window.MV_T||{})["58_154"]=[["e2d020b16c87","Hotel La Canna","h","hotel","399 0988 9956","https://lacannahotel.it","info@lacannahotel.it","","Via Rose 43, Filicudi",38.56227,14.57825],["7d093a9b4833","Phenicusa","h","hotel","399 0988 9946","http://www.hotelphenicusa.com","oraresortphenicusa@orahotels.com","","Via Porto 7, Filicudi Porto",38.56207,14.58048]];

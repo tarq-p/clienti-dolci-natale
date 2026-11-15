@@ -1,0 +1,1 @@
+(window.MV_T=window.MV_T||{})["57_154"]=[["6ea3c5c98d9e","Alicudi Casa","h","guest house","+491776272723","https://alicudi-casa.eu/de/feienhaus-mieten/","","","Località Sgurbio 1, Alicudi",38.54326,14.36194]];

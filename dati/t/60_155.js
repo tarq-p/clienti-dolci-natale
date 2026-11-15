@@ -1,0 +1,1 @@
+(window.MV_T=window.MV_T||{})["60_155"]=[["830ab4564603","Trattoria Ai Gechi","r","italian restaurant","","","","","Via Salina 12, Stromboli",38.804,15.2374],["1bd5215bcfdf","Pedra Residence","h","hotel","399 098 6278","http://www.pedraresidence.it","info@pedraresidence.it","","Via Nunziante snc, Stromboli",38.80517,15.23658]];
