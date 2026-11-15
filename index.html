@@ -368,6 +368,7 @@ $('anago').onclick=async()=>{
   if(!u){ st.textContent='Scrivi prima l\'indirizzo del tuo sito.'; return; }
   b.disabled=true; st.textContent='Sto leggendo il tuo sito. Ci vogliono circa 20 secondi.'; anaAvvia(25);
   try{
+    if(!IN_LOCALE) throw new Error('NOSERVER');
     let r; try{ r=await fetch('/api/produttore?url='+encodeURIComponent(u)); }catch(e){ throw new Error('NOSERVER'); }
     let j; try{ j=await r.json(); }catch(e){ throw new Error('NOSERVER'); }
     if(!r.ok) throw new Error(j.errore||('errore '+r.status));
@@ -540,6 +541,7 @@ let autoGiro = 0, serverSiti = true;
 async function leggiSito(l){
   const h=hostDi(l.web); if(!h) return null;
   if(locInfo[h]) return locInfo[h];
+  if(!IN_LOCALE){ serverSiti=false; return null; }      // online non c'e' il lettore: niente richiesta inutile
   let j; try{ const r=await fetch('/api/sito?url='+encodeURIComponent(l.web)); if(!r.ok) throw 0; j=await r.json(); }catch(e){ serverSiti=false; return null; }
   j.t=Date.now(); locInfo[h]=j; save('md_siti',locInfo); return j;
 }
